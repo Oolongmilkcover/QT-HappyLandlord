@@ -14,6 +14,13 @@ msvc {
     QMAKE_CFLAGS += /utf-8
 }
 
+# resource.rcc 没有编译进 exe（RESOURCES 为空），运行时从 exe 所在目录或
+# 当前工作目录加载。构建完成后自动把它复制到 exe 旁边，
+# 否则在 Qt Creator 里运行时工作目录不是构建目录，资源会全部加载失败（界面空白）。
+win32 {
+    QMAKE_POST_LINK += copy /y \"$$shell_path($$PWD/resource.rcc)\" \"$(DESTDIR)resource.rcc\"
+}
+
 
 SOURCES += \
     animationwindow.cpp \
